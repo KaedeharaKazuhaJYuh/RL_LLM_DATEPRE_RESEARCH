@@ -1,3 +1,10 @@
+# 2026-12-06｜1.2.75 匹配原型读出与类别覆盖诊断
+
+- 在两个冻结训练/标签条件、同一 4,000 条训练标签及同一 cosine 类原型规则下，对 ANN-GRU、SNN-LIF 和 Deep Sets 的 W19–W42 表示作配对评估。SNN 原型在两个条件的 24/24 周上同时高于 Deep Sets 原型的 macro-F1 与 accuracy，差值分别为 +0.01964/+0.01140 macro-F1、+0.01396/+0.01194 accuracy；SNN 相对自身线性头 macro-F1 +0.06541/+0.05042，但 accuracy −0.05217/−0.05985。ANN 线性头仍是整体最强结果。
+- 新增逐类支持与读出诊断、144 项预测哈希摘要以及事前设计/报告。所有模型检查点、训练样本行摘要和线性头预测均精确复核；W43–W51 未打开。定向查新显示，加密流量 SNN、SNN 原型/类增量、SNN 半监督、网络流量持续学习与流量漂移均已有直接近邻；本结果只是读出敏感开发信号，不证明持续学习、能效或独立论文贡献，科学状态 **HOLD**。
+- 首次运行发现 NumPy/PyTorch `log1p` 路径令 seed 2 Deep Sets W42 的 212,983 条流中一条预测不一致。确认 PyTorch 基线变换逐行零差后，统一实现并从全新外部输出目录重跑；最终 144 项产物通过基线预测和行对齐核验。大型预测文件与原始数据不纳入仓库。
+- 报告：[CESNET 匹配原型读出诊断](experiments/communication_telemetry/CESNET_MATCHED_PROTOTYPE_READOUT_REPORT_W19_42_2026_12_06.md)；脚本：[配对审计](experiments/communication_telemetry/audit_cesnet_matched_prototype_readout.py)。
+
 # 2026-12-06｜1.2.70 冻结 W19–W42 时序基线审查
 
 对两个既有训练/标签随机条件的 ANN GRU、SNN LIF 与同为 6,100 参数的 Deep Sets 进行冻结、无更新的 24 周比较。两个条件下 SNN 的 W19–W42 平均逐周 macro-F1 分别比 Deep Sets 低 0.014401 和 0.019746，48 个周配对均未胜出，当前 SNN 时序优势假设在本设置下 NO-GO。144 个预测文件哈希已核验，48 个模型周行号配对精确；W43–W51 指标仍封存。该评估不是持续学习/SSL实验，也不构成独立论文贡献，科学状态 HOLD。[设计](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_DESIGN_2026_12_06.md) · [结果](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_REPORT_2026_12_06.md) · [对齐清单](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_ALIGNMENT_2026_12_06.json)。

@@ -3,7 +3,13 @@
 日期：2026-11-09  
 研究领域：AI × 通信网络流量与大数据  
 核心模型假设：SNN 可能适合流内事件时间建模；其对跨时段持续学习的贡献必须与 ANN、回放和正则化方法逐项对照。  
-状态：研究设计与数据准入阶段；尚无本项目模型训练或效果数据。
+状态：已完成静态时序基线与匹配原型读出诊断；真实逐周持续更新尚未开始，独立贡献仍未成立。
+
+## 0. 当前证据快照（2026-12-06）
+
+- W19–W42 冻结 ANN-GRU、SNN-LIF 与同参数量 Deep Sets 的线性头对照中，SNN 两种训练/标签条件的 24 周平均 macro-F1 均低于 Deep Sets；48 个周配对均未胜出。[基线设计与结果](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_REPORT_2026_12_06.md)
+- 在相同 4,000 标签、冻结模型和一致的类别原型规则下，SNN 原型读出在两个条件的 24/24 周都高于 Deep Sets 原型的 macro-F1 与 accuracy；相对 SNN 原线性头，macro-F1 增加 0.050–0.065，但 accuracy 下降约 0.052–0.060。ANN 线性头仍明显高于 SNN 原型。[匹配读出诊断](experiments/communication_telemetry/CESNET_MATCHED_PROTOTYPE_READOUT_REPORT_W19_42_2026_12_06.md)
+- 这是读出敏感的开发窗信号，不是持续学习、半监督学习、SNN 总体优势或能效证据。W43–W51 仍封存；科学状态 **HOLD**，但不据此关闭 SNN/通信流量研究路线。
 
 ## 1. 要解决的问题
 
