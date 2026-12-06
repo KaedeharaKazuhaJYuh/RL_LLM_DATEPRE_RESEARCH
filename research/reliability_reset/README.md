@@ -1,6 +1,6 @@
 # Reliability Reset：Agent 评测研究线
 
-当前研究版本 **1.2.65**。当前主线为**真实通信流量上的少标签半监督持续学习**。新加入的 Deep Sets mean-pooling 对照在两组标签条件的 W15–W18 均高于当前 SNN、低于 ANN GRU；同参数量对照不支持当前 SNN 循环状态优势。该实验不测试持续学习、SSL、能耗或独立数据泛化，科学状态 **HOLD**。详见[事前设计](experiments/communication_telemetry/CESNET_DEEPSET_TEMPORAL_BASELINE_DESIGN_2026_12_06.md)、[结果报告](experiments/communication_telemetry/CESNET_DEEPSET_TEMPORAL_BASELINE_REPORT_2026_12_06.md)和[行配对记录](experiments/communication_telemetry/CESNET_DEEPSET_ALIGNMENT_2026_12_06.json)。
+当前研究版本 **1.2.70**。当前主线为**真实通信流量上的少标签半监督持续学习**。W19–W42 冻结评估中，两个既有训练/标签条件下的 SNN LIF 都在 24/24 周低于同参数量 Deep Sets；当前 SNN 时序优势假设在该设置下 **NO-GO**。这项无更新评估不测试持续学习、SSL、能耗或独立数据泛化，整体科学状态仍为 **HOLD**。W43–W51 指标保持封存。详见[事前设计](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_DESIGN_2026_12_06.md)、[结果报告](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_REPORT_2026_12_06.md)和[对齐清单](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_ALIGNMENT_2026_12_06.json)。
 
 [GPU 原型烟测](experiments/communication_telemetry/CESNET_CUDA_MODEL_SMOKE_2026_11_12.md)仅验证执行路径。开发流程控制及预算边界见 [W15 控制记录](experiments/communication_telemetry/CESNET_PREQUENTIAL_W15_CONTROL_2026_11_12.md)；历史 census 换行哈希差异见[更正](experiments/communication_telemetry/CESNET_CENSUS_LINE_ENDING_ERRATUM_2026_11_12.md)。
 

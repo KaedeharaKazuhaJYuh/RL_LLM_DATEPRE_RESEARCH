@@ -1,0 +1,127 @@
+{
+  "status": "frozen before W19-W42 evaluation; no scores yet",
+  "base_commit": "0fe6209a54cafac57f8581e53009ddab0e5771ac",
+  "branch": "comm-telemetry-crossday-load-audit-2026-11-09",
+  "dataset_sha256": "340f84491dc9c5eb8173718bea15cd7fe80abf8e945adf26859a34aaa66e7816",
+  "split_manifest_sha256": "9eb553e31354665e5d15b5b4b0f4f1f13bac0b252562c9350f772d0e0aa4f33d",
+  "design_sha256": "0400f70b1fe315097d9a4215aa9fa68bc4bf5eb79a7c183c4ec35772f24c32ea",
+  "evaluator_sha256": "caaa8c98e27bd27f28ee7c1b334987e06a06fad396d467fda5954d25df5ae0f0",
+  "development_split": {
+    "iso_year": 2022,
+    "weeks": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "first_date": "2022-05-09",
+    "last_date": "2022-10-23",
+    "date_count": 168
+  },
+  "reserved_final_split": {
+    "weeks": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "metrics_opened": false
+  },
+  "evaluation": {
+    "frozen_no_update": true,
+    "profile": "balanced",
+    "main_contrast": "snn_lif_surrogate minus deepset_mean",
+    "primary_metric": "weekly macro-F1 over the fixed 180-class vocabulary, equal weight by week",
+    "secondary_metric": "weekly accuracy",
+    "pass_rule": "for each of two label seeds, mean weekly macro-F1 difference > 0 and positive in at least 18 of 24 weeks",
+    "updates_or_hyperparameter_changes": false,
+    "per_week_label_budget": 1000
+  },
+  "checkpoints": {
+    "seed1": {
+      "ann_gru": {
+        "summary": "CESNET_ANN_EPOCH80_2026_12_06.json",
+        "checkpoint_relative_path": "ann-epoch80-20261206/ann_gru.pt",
+        "checkpoint_sha256": "2dd7c3f4899584dd81aa14b593b2b2190b9ca7cd853d7850476add0bad769f3d",
+        "parameters": 9588,
+        "training_steps": 2560,
+        "sampled_row_ids_sha256": "3d3898e98f1ea77cba8d46ff3a6b6e9d555cf46fa7f30de7b7cffb2588123716"
+      },
+      "snn_lif_surrogate": {
+        "summary": "CESNET_SNN_EPOCH80_2026_11_16.json",
+        "checkpoint_relative_path": "snn-epoch80-20261116/snn_lif_surrogate.pt",
+        "checkpoint_sha256": "5f05fae52f8b30d700ed47a8e2df0a968e1bbd9c5c7d03ad06e558f09c6f6c42",
+        "parameters": 6100,
+        "training_steps": 2560,
+        "sampled_row_ids_sha256": "3d3898e98f1ea77cba8d46ff3a6b6e9d555cf46fa7f30de7b7cffb2588123716"
+      },
+      "deepset_mean": {
+        "summary": "CESNET_DEEPSET_SEED1_2026_12_06.json",
+        "checkpoint_relative_path": "deepset-mean-80-seed1-20261206/deepset_mean.pt",
+        "checkpoint_sha256": "7a00bce8b5e9ed3159756e2addfeccee0c01dd7af0514c3f2768392b20ea0f5d",
+        "parameters": 6100,
+        "training_steps": 2560,
+        "sampled_row_ids_sha256": "3d3898e98f1ea77cba8d46ff3a6b6e9d555cf46fa7f30de7b7cffb2588123716"
+      }
+    },
+    "seed2": {
+      "ann_gru": {
+        "summary": "CESNET_ANN_SNN_80_SEED2_2026_12_06.json",
+        "checkpoint_relative_path": "ann-snn-epoch80-seed2-20261206/ann_gru.pt",
+        "checkpoint_sha256": "c776f4af9d4f51ea16d0cd2ea4cb6c1476f3696137e1cd1d3e0d602fa3dbfa83",
+        "parameters": 9588,
+        "training_steps": 2560,
+        "sampled_row_ids_sha256": "cfa364e4405751d58c7ad0ca8bae10461a32bc31f916c647f7ebe5c828046ecd"
+      },
+      "snn_lif_surrogate": {
+        "summary": "CESNET_ANN_SNN_80_SEED2_2026_12_06.json",
+        "checkpoint_relative_path": "ann-snn-epoch80-seed2-20261206/snn_lif_surrogate.pt",
+        "checkpoint_sha256": "e604ad0bec43feaaafc534b519bb9cfabc5d3840a8335363a071606aab1390b3",
+        "parameters": 6100,
+        "training_steps": 2560,
+        "sampled_row_ids_sha256": "cfa364e4405751d58c7ad0ca8bae10461a32bc31f916c647f7ebe5c828046ecd"
+      },
+      "deepset_mean": {
+        "summary": "CESNET_DEEPSET_SEED2_2026_12_06.json",
+        "checkpoint_relative_path": "deepset-mean-80-seed2-20261206/deepset_mean.pt",
+        "checkpoint_sha256": "6f65cbdab1a98d5fecc0c2e575341e76df5cb1f3f05e437302f5fc4cc33fa99d",
+        "parameters": 6100,
+        "training_steps": 2560,
+        "sampled_row_ids_sha256": "cfa364e4405751d58c7ad0ca8bae10461a32bc31f916c647f7ebe5c828046ecd"
+      }
+    }
+  },
+  "planned_output_directories": [
+    "w19-42-seed1-ann-20261206",
+    "w19-42-seed1-snn-20261206",
+    "w19-42-seed1-deepset-20261206",
+    "w19-42-seed2-ann-20261206",
+    "w19-42-seed2-snn-20261206",
+    "w19-42-seed2-deepset-20261206"
+  ]
+}

@@ -1,3 +1,7 @@
+# 2026-12-06｜1.2.70 冻结 W19–W42 时序基线审查
+
+对两个既有训练/标签随机条件的 ANN GRU、SNN LIF 与同为 6,100 参数的 Deep Sets 进行冻结、无更新的 24 周比较。两个条件下 SNN 的 W19–W42 平均逐周 macro-F1 分别比 Deep Sets 低 0.014401 和 0.019746，48 个周配对均未胜出，当前 SNN 时序优势假设在本设置下 NO-GO。144 个预测文件哈希已核验，48 个模型周行号配对精确；W43–W51 指标仍封存。该评估不是持续学习/SSL实验，也不构成独立论文贡献，科学状态 HOLD。[设计](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_DESIGN_2026_12_06.md) · [结果](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_REPORT_2026_12_06.md) · [对齐清单](experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_ALIGNMENT_2026_12_06.json)。
+
 # 2026-12-06｜1.2.65 置换不变 Deep Sets 对照与时序价值检验
 
 在两个既有标签随机条件下加入 6,100 参数的 mean-pooling Deep Sets，与 SNN LIF 参数量相同；使用相同 4,000 个标签、80 epochs 与 2,560 更新步数。Deep Sets 在 W15–W18 两组均高于当前 SNN、低于 ANN GRU；本开发结果不支持当前 SNN 循环状态优势，也不是独立论文贡献。训练/评分记录已封存并完成行配对核验。持续学习、能耗和跨数据泛化未测，科学状态 HOLD。[设计](experiments/communication_telemetry/CESNET_DEEPSET_TEMPORAL_BASELINE_DESIGN_2026_12_06.md) · [结果](experiments/communication_telemetry/CESNET_DEEPSET_TEMPORAL_BASELINE_REPORT_2026_12_06.md)。

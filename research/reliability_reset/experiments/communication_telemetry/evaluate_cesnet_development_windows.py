@@ -22,9 +22,13 @@ parser.add_argument('--snn-only', action='store_true')
 parser.add_argument('--ann-only', action='store_true')
 parser.add_argument('--set-only', action='store_true')
 parser.add_argument('--shuffle-seed', type=int)
+parser.add_argument('--week-range', nargs=2, type=int, default=(16, 18), metavar=('START', 'END'))
 args = parser.parse_args()
 if sum((args.snn_only, args.ann_only, args.set_only)) > 1:
     raise ValueError('select only one architecture')
+start_week, end_week = args.week_range
+if not 1 <= start_week <= end_week <= 52:
+    raise ValueError('week range must be ordered within ISO weeks 1–52')
 if args.output_dir.exists():
     raise ValueError('output directory must not already exist')
 args.output_dir.mkdir(parents=True)
@@ -42,12 +46,16 @@ if hashlib.sha256(manifest.read_bytes().replace(b'\r\n', b'\n')).hexdigest() != 
     raise ValueError('split manifest checksum mismatch')
 with manifest.open(encoding='utf-8', newline='') as stream:
     rows = list(csv.DictReader(stream))
-weeks = {w: [r['date'] for r in rows if r['iso_year'] == '2022' and int(r['iso_week']) == w] for w in (16, 17, 18)}
+weeks = {w: [r['date'] for r in rows if r['iso_year'] == '2022' and int(r['iso_week']) == w]
+         for w in range(start_week, end_week + 1)}
+if any(not dates for dates in weeks.values()):
+    raise ValueError('requested ISO week range is not fully present in the split manifest')
 if not torch.cuda.is_available():
     raise RuntimeError('CUDA unavailable')
 results = {'dataset_sha256': EXPECTED, 'scope': 'static frozen models on development weeks only; no continual update',
            'pilot_profile': 'balanced tuned using W15', 'torch_version': torch.__version__,
-           'gpu': torch.cuda.get_device_name(0), 'shuffle_seed': args.shuffle_seed, 'shuffle_batch_size': 2048, 'models': {}}
+           'gpu': torch.cuda.get_device_name(0), 'shuffle_seed': args.shuffle_seed, 'shuffle_batch_size': 2048,
+           'week_range': [start_week, end_week], 'models': {}}
 models = [('snn_lif_surrogate', Snn)] if args.snn_only else [('ann_gru', Ann)] if args.ann_only else [('ann_gru', Ann), ('snn_lif_surrogate', Snn)]
 if args.set_only:
     models = [('deepset_mean', DeepSet)]

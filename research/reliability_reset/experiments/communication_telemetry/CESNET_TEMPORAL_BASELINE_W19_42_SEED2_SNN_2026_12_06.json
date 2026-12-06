@@ -1,0 +1,380 @@
+{
+  "dataset_sha256": "340f84491dc9c5eb8173718bea15cd7fe80abf8e945adf26859a34aaa66e7816",
+  "scope": "static frozen models on development weeks only; no continual update",
+  "pilot_profile": "balanced tuned using W15",
+  "torch_version": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "shuffle_seed": null,
+  "shuffle_batch_size": 2048,
+  "week_range": [
+    19,
+    42
+  ],
+  "models": {
+    "snn_lif_surrogate": {
+      "checkpoint_sha256": "e604ad0bec43feaaafc534b519bb9cfabc5d3840a8335363a071606aab1390b3",
+      "weeks": {
+        "19": {
+          "score": {
+            "flows": 272776,
+            "accuracy": 0.19526644572836319,
+            "macro_f1_fixed_vocabulary": 0.049202162652384446,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261133,
+            "prediction_sha256": "0cf9a6b36ed0c7ae563ce29a139f420a477d6df6d37b710d7b5c9faba129ea3a"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.16207437604481334
+        },
+        "20": {
+          "score": {
+            "flows": 254496,
+            "accuracy": 0.19335863824971708,
+            "macro_f1_fixed_vocabulary": 0.048713274862656045,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261134,
+            "prediction_sha256": "26263bf39af1ffe564d80985424d8f8ca97d7e1ae2b18810990b083d81376560"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.16645841192003016
+        },
+        "21": {
+          "score": {
+            "flows": 232099,
+            "accuracy": 0.19400342095398945,
+            "macro_f1_fixed_vocabulary": 0.046289649747379195,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261135,
+            "prediction_sha256": "81563d0518f21715ea00c73a33bfdf4575fb71c56b7e6c33349ed9c985167f82"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 63,
+          "most_common_prediction_fraction": 0.16181887901283504
+        },
+        "22": {
+          "score": {
+            "flows": 233800,
+            "accuracy": 0.19535928143712575,
+            "macro_f1_fixed_vocabulary": 0.04443909620835595,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261136,
+            "prediction_sha256": "b286de0ea804f5030d880410f4b9eabb80fd95c8b9c19a98b6b5090b772b98eb"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.1663088109495295
+        },
+        "23": {
+          "score": {
+            "flows": 224515,
+            "accuracy": 0.18798743959200945,
+            "macro_f1_fixed_vocabulary": 0.043239575697633384,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261137,
+            "prediction_sha256": "d1bc836a7f7a28a15cef74ee972cc18f54d011ddfb8fd69bb76d8560b9b090ae"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 60,
+          "most_common_prediction_fraction": 0.16928935705854842
+        },
+        "24": {
+          "score": {
+            "flows": 225464,
+            "accuracy": 0.1917246212255615,
+            "macro_f1_fixed_vocabulary": 0.044096840068173056,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261138,
+            "prediction_sha256": "90ecbd8ce7e311b045d655d2df5010f530cee45870f12f2b11a36463cdad9c2a"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.15893889933647945
+        },
+        "25": {
+          "score": {
+            "flows": 231045,
+            "accuracy": 0.1903092471163626,
+            "macro_f1_fixed_vocabulary": 0.04368059904335296,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261139,
+            "prediction_sha256": "ba6a2dcb6168609ba327a7a6cd6d842c9c74d98c7a037fe426c71812fbbff9dc"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.1724469259235214
+        },
+        "26": {
+          "score": {
+            "flows": 178144,
+            "accuracy": 0.1913901113705766,
+            "macro_f1_fixed_vocabulary": 0.042743504756416466,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261140,
+            "prediction_sha256": "d9f43df01848b4298e89b1c6adc463eb63e6ea4a719f5c8dbd6da7cb56c947e7"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 60,
+          "most_common_prediction_fraction": 0.17034533860247889
+        },
+        "27": {
+          "score": {
+            "flows": 129496,
+            "accuracy": 0.20982887502316674,
+            "macro_f1_fixed_vocabulary": 0.04413656376113063,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261141,
+            "prediction_sha256": "8a2d11b105523dc90b455919d50d0ff77bdb79420229561b8d1f46c375303280"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.16311700747513436
+        },
+        "28": {
+          "score": {
+            "flows": 150667,
+            "accuracy": 0.20362786807993788,
+            "macro_f1_fixed_vocabulary": 0.045108397373194165,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261142,
+            "prediction_sha256": "310304f183284f5f201c555c8f3d644f304ed4f8e88f14666ed3be9d6c19295a"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.16207928743520478
+        },
+        "29": {
+          "score": {
+            "flows": 139789,
+            "accuracy": 0.20472283226863344,
+            "macro_f1_fixed_vocabulary": 0.04479227660658229,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261143,
+            "prediction_sha256": "907d58c487f5fe2a39add8a6710b46af2be729055f4d10a5c26e322230e6c1d3"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.15999112948801408
+        },
+        "30": {
+          "score": {
+            "flows": 138014,
+            "accuracy": 0.20754416218644486,
+            "macro_f1_fixed_vocabulary": 0.04538759751456612,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261144,
+            "prediction_sha256": "cab6963d1ac5b9362209c0dbd88fba345096542444ad9f516ccc77f84e78cc30"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.1619473386757865
+        },
+        "31": {
+          "score": {
+            "flows": 136907,
+            "accuracy": 0.20821433527869285,
+            "macro_f1_fixed_vocabulary": 0.042829126306175434,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261145,
+            "prediction_sha256": "4164763b2bbba1a4667f9f26b0dde2361e42996d67448e49b501b5aae5d3386b"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 59,
+          "most_common_prediction_fraction": 0.15915913722453928
+        },
+        "32": {
+          "score": {
+            "flows": 138875,
+            "accuracy": 0.19851665166516652,
+            "macro_f1_fixed_vocabulary": 0.0437722367446261,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261146,
+            "prediction_sha256": "7be37033af36007806c2fbb03dbc9dfcd171e25483cf5ee6d1cb4266d7bf92fe"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 59,
+          "most_common_prediction_fraction": 0.16586858685868586
+        },
+        "33": {
+          "score": {
+            "flows": 138170,
+            "accuracy": 0.2015850039806036,
+            "macro_f1_fixed_vocabulary": 0.04370145179427554,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261147,
+            "prediction_sha256": "c24c65f556f35155bb573feb9e9387422923d8228fff4b842104e7baca033dd7"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.15651733371933127
+        },
+        "34": {
+          "score": {
+            "flows": 151706,
+            "accuracy": 0.197335636032853,
+            "macro_f1_fixed_vocabulary": 0.04315280879829178,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261148,
+            "prediction_sha256": "a179afa896ef4ee77ad01dc31618db15084b87b59521c819dc61228290209a3f"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.17183235995939514
+        },
+        "35": {
+          "score": {
+            "flows": 154874,
+            "accuracy": 0.1988003150948513,
+            "macro_f1_fixed_vocabulary": 0.0423784168778802,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261149,
+            "prediction_sha256": "7f3869f189a40ee68ba6ef2169a0a60774919fc1b96327cf21268df8a98dfa3d"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.16516006560171495
+        },
+        "36": {
+          "score": {
+            "flows": 182334,
+            "accuracy": 0.1931674838483223,
+            "macro_f1_fixed_vocabulary": 0.04192757790901286,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261150,
+            "prediction_sha256": "b6438ac210140ea8294d07d081f98936a9bbd54b87562dbc21e36835f97e5e10"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.1700834731865697
+        },
+        "37": {
+          "score": {
+            "flows": 187387,
+            "accuracy": 0.1868859632738664,
+            "macro_f1_fixed_vocabulary": 0.041467528783510274,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261151,
+            "prediction_sha256": "ab70b74a3bea405157171dbfd726a2b128f35eedd75de3ccc3ccd41c5154e263"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.16814400145154146
+        },
+        "38": {
+          "score": {
+            "flows": 192764,
+            "accuracy": 0.15821937706210704,
+            "macro_f1_fixed_vocabulary": 0.03819095373578692,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261152,
+            "prediction_sha256": "5c0695b587a1930d01e7386db22f1484ef2a48b5fd5869f7885e1f362c7ff080"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.15418335373824987
+        },
+        "39": {
+          "score": {
+            "flows": 180524,
+            "accuracy": 0.15456116638230927,
+            "macro_f1_fixed_vocabulary": 0.0384371135120164,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261153,
+            "prediction_sha256": "0aa610635f1e0cc349cb88a88c8a138357058a9b4c818f0db98d151957dd9eb7"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.15681017482440007
+        },
+        "40": {
+          "score": {
+            "flows": 203943,
+            "accuracy": 0.15495506097291892,
+            "macro_f1_fixed_vocabulary": 0.038567650149143394,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261154,
+            "prediction_sha256": "e1aefae1c2f292f44dc42a4ab645cb611bd335acd46ad760396607edb1120b77"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.16050072814462865
+        },
+        "41": {
+          "score": {
+            "flows": 210419,
+            "accuracy": 0.1542683883109415,
+            "macro_f1_fixed_vocabulary": 0.03806811033801954,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261155,
+            "prediction_sha256": "15f9fc3dbdd133e8a81e6f6081c2fac2c377ac5d453f612cd726721ba73681e9"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.1613162309487261
+        },
+        "42": {
+          "score": {
+            "flows": 212983,
+            "accuracy": 0.15893287257668454,
+            "macro_f1_fixed_vocabulary": 0.03943321265580188,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261156,
+            "prediction_sha256": "8d3734e46be0845652c04a470cdfbe75f97b3a7fd0957140cf4c377d1fba7677"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.1640130902466394
+        }
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 当前研究主张仍处于 **HOLD**：已有工程结果和开发实验，尚未证明跨任务稳定的独立科研增量。
 
-当前研究版本：`1.2.65` · 当前工作分支：`comm-telemetry-crossday-load-audit-2026-11-09` · 历史基准：`FaultDA-Bench 0.5.66-dev`。
+当前研究版本：`1.2.70` · 当前工作分支：`comm-telemetry-crossday-load-audit-2026-11-09` · 历史基准：`FaultDA-Bench 0.5.66-dev`。
 <!-- inherited-release: V5.0.15-beta.2 -->
 
 当前研究方向是**真实通信流量上的少标签半监督持续学习**，重点检验 SNN 包事件时间建模在时间漂移和灾难性遗忘下是否有独立作用。当前机制与证据状态见[研究计划](research/reliability_reset/COMMUNICATION_TELEMETRY_CONTINUAL_LEARNING_RESEARCH_PLAN_2026_11_09.md)。
@@ -15,7 +15,7 @@
 
 当前算法候选是**稀疏标签锚定的分视图三态更新门**：分别观察包事件和流级摘要的变化，并用延迟释放的少量标签判断预测损害是“有证据支持”“有证据支持无实质损害”还是“证据不足”；只有损害得到标签支持且伪标签可靠性达标，才用无标签数据更新 SNN 时间分支。该机制尚未实现，独立贡献仍待实验检验。
 
-CESNET-TLS-Year22 XS 的 10M flow census、ISO 年—周切分和 45 列字段契约已生成。两组标签条件中，Deep Sets 在 W15–W18 均高于当前 SNN、低于 ANN；这项同参数量的开发对照不支持当前 SNN 循环状态优势，也不是持续学习实验。W15–W18 仍属开发数据，科学状态维持 HOLD。详细指标、限制和复核文件见[Deep Sets 对照结果](research/reliability_reset/experiments/communication_telemetry/CESNET_DEEPSET_TEMPORAL_BASELINE_REPORT_2026_12_06.md)。
+CESNET-TLS-Year22 XS 的 10M flow census、ISO 年—周切分和 45 列字段契约已生成。最新冻结评估在 W19–W42 比较两个既有训练/标签条件的 ANN、SNN 与同参数量 Deep Sets；SNN 在 48/48 个周配对中的 macro-F1 均低于 Deep Sets，当前 SNN 时序优势假设在该设置下 NO-GO。W43–W51 指标仍封存。该评估没有测试持续更新、半监督学习或能耗，独立论文贡献尚未成立，科学状态维持 HOLD。详见[W19–W42 结果报告](research/reliability_reset/experiments/communication_telemetry/CESNET_TEMPORAL_BASELINE_W19_42_REPORT_2026_12_06.md)。
 
 FaultDA-Bench、AppWorld 试点、NIKA 配对及 V4/V5 的训练、C++ 与 Go 组件是历史基础设施和研究记录，不代表当前并行推进多条研究路线。
 
