@@ -1,0 +1,94 @@
+{
+  "dataset_sha256": "340f84491dc9c5eb8173718bea15cd7fe80abf8e945adf26859a34aaa66e7816",
+  "scope": "date and flow row identity only; no outcome comparison",
+  "conditions": {
+    "seed1": {
+      "15": {
+        "rows": 195033,
+        "date_row_sha256": "782521ccbeb0ec46f6ae87d48cdbb49639e67a8112df7b184d8b13e329b52b81",
+        "ann_snn_deepset_exact_match": true
+      },
+      "16": {
+        "rows": 232229,
+        "date_row_sha256": "6a1ce4af829c6833ccc48dea7e1338b604c31cc69a9236b1ac9a987f8f424737",
+        "ann_snn_deepset_exact_match": true
+      },
+      "17": {
+        "rows": 280178,
+        "date_row_sha256": "6ca561b858e78179e6e1b4bd464fc101d4eb889cc9b1aecc5b4c7a6362d3f24c",
+        "ann_snn_deepset_exact_match": true
+      },
+      "18": {
+        "rows": 286687,
+        "date_row_sha256": "3c21c916f9320cd32d82b358337fa6787799f035ec512a3661e88e9dfe2f74c2",
+        "ann_snn_deepset_exact_match": true
+      },
+      "training_controls": {
+        "equal_across_architectures": {
+          "dataset_sha256": true,
+          "sampled_row_ids_sha256": true,
+          "initialization_labels": true,
+          "training_epochs": true,
+          "batch_size": true,
+          "optimizer": true,
+          "event_mean": true,
+          "event_scale": true,
+          "loss": true
+        },
+        "all_equal": true,
+        "initialization_labels": 4000,
+        "epochs": 80,
+        "training_steps": 2560,
+        "parameter_counts": {
+          "ann_gru": 9588,
+          "snn_lif_surrogate": 6100,
+          "deepset_mean": 6100
+        }
+      }
+    },
+    "seed2": {
+      "15": {
+        "rows": 195033,
+        "date_row_sha256": "782521ccbeb0ec46f6ae87d48cdbb49639e67a8112df7b184d8b13e329b52b81",
+        "ann_snn_deepset_exact_match": true
+      },
+      "16": {
+        "rows": 232229,
+        "date_row_sha256": "6a1ce4af829c6833ccc48dea7e1338b604c31cc69a9236b1ac9a987f8f424737",
+        "ann_snn_deepset_exact_match": true
+      },
+      "17": {
+        "rows": 280178,
+        "date_row_sha256": "6ca561b858e78179e6e1b4bd464fc101d4eb889cc9b1aecc5b4c7a6362d3f24c",
+        "ann_snn_deepset_exact_match": true
+      },
+      "18": {
+        "rows": 286687,
+        "date_row_sha256": "3c21c916f9320cd32d82b358337fa6787799f035ec512a3661e88e9dfe2f74c2",
+        "ann_snn_deepset_exact_match": true
+      },
+      "training_controls": {
+        "equal_across_architectures": {
+          "dataset_sha256": true,
+          "sampled_row_ids_sha256": true,
+          "initialization_labels": true,
+          "training_epochs": true,
+          "batch_size": true,
+          "optimizer": true,
+          "event_mean": true,
+          "event_scale": true,
+          "loss": true
+        },
+        "all_equal": true,
+        "initialization_labels": 4000,
+        "epochs": 80,
+        "training_steps": 2560,
+        "parameter_counts": {
+          "ann_gru": 9588,
+          "snn_lif_surrogate": 6100,
+          "deepset_mean": 6100
+        }
+      }
+    }
+  }
+}

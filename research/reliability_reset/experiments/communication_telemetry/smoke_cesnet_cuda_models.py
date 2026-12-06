@@ -49,6 +49,19 @@ class Snn(nn.Module):
         return self.head(spikes / mask.sum(1, keepdim=True).clamp_min(1))
 
 
+class DeepSet(nn.Module):
+    """Permutation-invariant per-flow packet-set baseline."""
+    def __init__(self, nclasses):
+        super().__init__()
+        self.encoder = nn.Linear(4, 32)
+        self.head = nn.Linear(32, nclasses)
+
+    def forward(self, x, mask):
+        packet_features = torch.relu(self.encoder(x)) * mask.unsqueeze(-1)
+        pooled = packet_features.sum(dim=1) / mask.sum(1, keepdim=True).clamp_min(1)
+        return self.head(pooled)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)

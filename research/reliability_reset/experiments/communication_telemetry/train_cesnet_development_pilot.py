@@ -14,7 +14,7 @@ from torch import nn
 
 from .cesnet_input import iter_batches
 from .cesnet_prequential import run_week
-from .smoke_cesnet_cuda_models import Ann, Snn, EXPECTED, COUNTS_HASH, HERE
+from .smoke_cesnet_cuda_models import Ann, Snn, DeepSet, EXPECTED, COUNTS_HASH, HERE
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('archive', type=Path)
@@ -22,8 +22,15 @@ parser.add_argument('--output-dir', type=Path, required=True)
 parser.add_argument('--summary-path', type=Path, required=True)
 parser.add_argument('--profile', choices=('baseline', 'balanced'), default='baseline')
 parser.add_argument('--epochs', type=int)
+parser.add_argument('--label-seed', type=int, default=20261112)
+parser.add_argument('--model-seed', type=int, default=20261112)
+parser.add_argument('--batch-seed', type=int, default=20261113)
 parser.add_argument('--snn-only', action='store_true')
+parser.add_argument('--ann-only', action='store_true')
+parser.add_argument('--set-only', action='store_true')
 args = parser.parse_args()
+if sum((args.snn_only, args.ann_only, args.set_only)) > 1:
+    raise ValueError('select only one architecture')
 if args.output_dir.exists():
     raise ValueError('output directory must not already exist')
 args.output_dir.mkdir(parents=True)
@@ -52,7 +59,7 @@ with manifest.open(encoding='utf-8', newline='') as stream:
 weeks = {w: [r['date'] for r in split if r['iso_year'] == '2022' and int(r['iso_week']) == w] for w in range(11, 16)}
 
 # Choose row positions without using class labels; only selected labels enter training.
-rng = np.random.default_rng(20261112)
+rng = np.random.default_rng(args.label_seed)
 events, masks, targets, selected_refs = [], [], [], []
 with tables.open_file(args.archive) as archive:
     populations = {w: sum(archive.get_node('/flows/D' + d.replace('-', '')).nrows for d in weeks[w]) for w in range(11, 15)}
@@ -94,10 +101,10 @@ class_weights = torch.tensor(weights, device='cuda') if args.profile == 'balance
 epochs = args.epochs if args.epochs is not None else (20 if args.profile == 'balanced' else 5)
 if epochs <= 0:
     raise ValueError('epochs must be positive')
-torch.manual_seed(20261112)
+torch.manual_seed(args.model_seed)
 result = {'dataset_sha256': EXPECTED, 'scope': 'development pilot; no SSL, no continual updates, no held-out test',
           'initialization_weeks': [11, 12, 13, 14], 'label_budget_per_week': 1000,
-          'label_sampling_seed': 20261112, 'initialization_labels': len(targets),
+          'label_sampling_seed': args.label_seed, 'model_seed': args.model_seed, 'batch_seed': args.batch_seed, 'initialization_labels': len(targets),
           'initialization_label_classes': int(len(np.unique(targets))),
           'sampled_row_ids_sha256': hashlib.sha256('\n'.join(selected_refs).encode()).hexdigest(),
           'vocabulary_source': 'all APP classes observed in full W11-W14 census; oracle taxonomy',
@@ -110,10 +117,14 @@ result = {'dataset_sha256': EXPECTED, 'scope': 'development pilot; no SSL, no co
 models = [('ann_gru', Ann(len(classes))), ('snn_lif_surrogate', Snn(len(classes)))]
 if args.snn_only:
     models = models[1:]
+elif args.ann_only:
+    models = models[:1]
+elif args.set_only:
+    models = [('deepset_mean', DeepSet(len(classes)))]
 for name, model in models:
     model = model.cuda()
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
-    order_rng = np.random.default_rng(20261113)
+    order_rng = np.random.default_rng(args.batch_seed)
     started = time.perf_counter()
     model.train()
     epoch_losses = []

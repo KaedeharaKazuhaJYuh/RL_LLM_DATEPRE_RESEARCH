@@ -1,0 +1,1317 @@
+{
+  "dataset_sha256": "340f84491dc9c5eb8173718bea15cd7fe80abf8e945adf26859a34aaa66e7816",
+  "scope": "development only; fixed-composition replay and confidence pseudo-label controls",
+  "initial_samples_sha256": "3d3898e98f1ea77cba8d46ff3a6b6e9d555cf46fa7f30de7b7cffb2588123716",
+  "replay_rows": 1000,
+  "replay_array_bytes": 514000,
+  "holdout_rows": 2000,
+  "holdout_row_ids_sha256": "39db5b3d8d05a6a6e4426dc043193611ac7ca37dfc8a1f270af4a2d1bfa53bb5",
+  "label_budget_per_week": 1000,
+  "unlabeled_candidates_per_week": 1000,
+  "pseudo_threshold": 0.05,
+  "steps_per_week": 40,
+  "batch_size": 192,
+  "label_seed_offset": 0,
+  "head_only": false,
+  "torch_version": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "models": {
+    "snn_lif_surrogate": {
+      "initial_checkpoint_sha256": "5f05fae52f8b30d700ed47a8e2df0a968e1bbd9c5c7d03ad06e558f09c6f6c42",
+      "arms": {
+        "frozen_pseudo": {
+          "initial_old_holdout": {
+            "accuracy": 0.185,
+            "macro_f1_fixed_vocabulary": 0.03968916143807207,
+            "ground_truth_classes": 158
+          },
+          "weeks": {
+            "15": {
+              "score_before_update": {
+                "flows": 195033,
+                "accuracy": 0.20453974455604948,
+                "macro_f1_fixed_vocabulary": 0.042961458441670805,
+                "vocabulary_size": 180,
+                "out_of_vocabulary_truth": 0,
+                "label_budget": 1000,
+                "label_seed": 20261129,
+                "prediction_sha256": "42eef316f26924ca3045ee3edcc7a0661279e3a99aa7a7d678c2f04657f6a359"
+              },
+              "released_row_ids_sha256": "ad3c9497ae29382fbadd0155e766f10d32cafaa0d3b3bd83862e571b23d00b1f",
+              "old_holdout_before_update": {
+                "accuracy": 0.185,
+                "macro_f1_fixed_vocabulary": 0.03968916143807207,
+                "ground_truth_classes": 158
+              },
+              "teacher_inference_seconds": 0.010550000006332994,
+              "unlabeled_row_ids_sha256": "cfcd09705d9cf6e5a2c3e74581f239936c56bcca1abd747bef0c81bccc57c4b0",
+              "pseudo_candidates": 1000,
+              "pseudo_accepted": 446,
+              "labeled_confidence_accepted": 439,
+              "labeled_confidence_accuracy": 0.32801822323462415,
+              "labeled_accepted_by_predicted_class": {
+                "38": {
+                  "accepted": 1,
+                  "correct": 1
+                },
+                "43": {
+                  "accepted": 26,
+                  "correct": 1
+                },
+                "45": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "46": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "48": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "49": {
+                  "accepted": 13,
+                  "correct": 5
+                },
+                "51": {
+                  "accepted": 38,
+                  "correct": 12
+                },
+                "59": {
+                  "accepted": 11,
+                  "correct": 1
+                },
+                "64": {
+                  "accepted": 34,
+                  "correct": 15
+                },
+                "67": {
+                  "accepted": 65,
+                  "correct": 30
+                },
+                "68": {
+                  "accepted": 65,
+                  "correct": 26
+                },
+                "72": {
+                  "accepted": 61,
+                  "correct": 15
+                },
+                "75": {
+                  "accepted": 3,
+                  "correct": 1
+                },
+                "76": {
+                  "accepted": 7,
+                  "correct": 5
+                },
+                "78": {
+                  "accepted": 2,
+                  "correct": 0
+                },
+                "80": {
+                  "accepted": 6,
+                  "correct": 0
+                },
+                "83": {
+                  "accepted": 8,
+                  "correct": 5
+                },
+                "88": {
+                  "accepted": 3,
+                  "correct": 0
+                },
+                "102": {
+                  "accepted": 11,
+                  "correct": 4
+                },
+                "109": {
+                  "accepted": 25,
+                  "correct": 3
+                },
+                "111": {
+                  "accepted": 21,
+                  "correct": 6
+                },
+                "127": {
+                  "accepted": 9,
+                  "correct": 1
+                },
+                "136": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "137": {
+                  "accepted": 6,
+                  "correct": 3
+                },
+                "163": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "167": {
+                  "accepted": 3,
+                  "correct": 0
+                },
+                "170": {
+                  "accepted": 1,
+                  "correct": 1
+                },
+                "180": {
+                  "accepted": 2,
+                  "correct": 0
+                },
+                "189": {
+                  "accepted": 13,
+                  "correct": 9
+                }
+              },
+              "fixed_teacher_sha256": "8607c4b7801b6306e8649b03a43308d313c08d1d459e6eaef2edcac940b3b03d",
+              "extra_target_by_class": {
+                "38": 3,
+                "43": 18,
+                "45": 4,
+                "46": 2,
+                "49": 8,
+                "50": 1,
+                "51": 30,
+                "59": 16,
+                "64": 46,
+                "67": 64,
+                "68": 80,
+                "72": 53,
+                "75": 5,
+                "76": 4,
+                "78": 1,
+                "80": 3,
+                "83": 10,
+                "88": 1,
+                "102": 13,
+                "109": 26,
+                "111": 24,
+                "127": 1,
+                "136": 8,
+                "137": 9,
+                "163": 2,
+                "167": 2,
+                "180": 1,
+                "189": 11
+              },
+              "update_seconds": 1.1875400000135414,
+              "update_steps": 40,
+              "supervised_batch_indices_sha256": "430fbfd6ce0d6d35812fdca26a13835ee04ebf5fd5d39ae0656b4f1bc0cb830e",
+              "extra_batch_indices_sha256": "29c798ed9ff30bf6f597ef2fd9dc994c05b55d830d8310e5172c4274be4b698f",
+              "extra_loss_weight": 1.0,
+              "effective_replay": true,
+              "effective_pseudo": true,
+              "extra_true_label_control": false,
+              "checkpoint_sha256": "a5363a14034f43556eb01330b8043b8b5a662824ac7b8582f8695b0bc461cf49",
+              "old_holdout_after_update": {
+                "accuracy": 0.1455,
+                "macro_f1_fixed_vocabulary": 0.02485237872047743,
+                "ground_truth_classes": 158
+              }
+            },
+            "16": {
+              "score_before_update": {
+                "flows": 232229,
+                "accuracy": 0.15228933509596132,
+                "macro_f1_fixed_vocabulary": 0.025943219302289586,
+                "vocabulary_size": 180,
+                "out_of_vocabulary_truth": 0,
+                "label_budget": 1000,
+                "label_seed": 20261130,
+                "prediction_sha256": "63f4c189b3e09787b5063762dde4b43f3fa74b97cfee19b74b053f63c4071e7e"
+              },
+              "released_row_ids_sha256": "b56f57aa22d1ec2180be8a070022aacac16279d02db24f4bb35ba8b7c8b4a825",
+              "old_holdout_before_update": {
+                "accuracy": 0.1455,
+                "macro_f1_fixed_vocabulary": 0.02485237872047743,
+                "ground_truth_classes": 158
+              },
+              "teacher_inference_seconds": 0.02150259999325499,
+              "unlabeled_row_ids_sha256": "62174cfd53933f395e6c098d04a7d508741ab48ea89854ddbc515116003b8998",
+              "pseudo_candidates": 1000,
+              "pseudo_accepted": 740,
+              "labeled_confidence_accepted": 758,
+              "labeled_confidence_accuracy": 0.17678100263852242,
+              "labeled_accepted_by_predicted_class": {
+                "38": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "43": {
+                  "accepted": 31,
+                  "correct": 2
+                },
+                "45": {
+                  "accepted": 2,
+                  "correct": 1
+                },
+                "49": {
+                  "accepted": 6,
+                  "correct": 0
+                },
+                "51": {
+                  "accepted": 68,
+                  "correct": 13
+                },
+                "59": {
+                  "accepted": 47,
+                  "correct": 4
+                },
+                "64": {
+                  "accepted": 93,
+                  "correct": 16
+                },
+                "67": {
+                  "accepted": 97,
+                  "correct": 25
+                },
+                "68": {
+                  "accepted": 131,
+                  "correct": 23
+                },
+                "72": {
+                  "accepted": 75,
+                  "correct": 10
+                },
+                "75": {
+                  "accepted": 4,
+                  "correct": 1
+                },
+                "76": {
+                  "accepted": 3,
+                  "correct": 2
+                },
+                "83": {
+                  "accepted": 5,
+                  "correct": 3
+                },
+                "88": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "102": {
+                  "accepted": 49,
+                  "correct": 4
+                },
+                "109": {
+                  "accepted": 52,
+                  "correct": 11
+                },
+                "111": {
+                  "accepted": 46,
+                  "correct": 11
+                },
+                "127": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "136": {
+                  "accepted": 8,
+                  "correct": 2
+                },
+                "137": {
+                  "accepted": 10,
+                  "correct": 2
+                },
+                "189": {
+                  "accepted": 28,
+                  "correct": 4
+                }
+              },
+              "fixed_teacher_sha256": "e4e1540d8c6f10b98a01c86502c8340529e8ee4dab3e7c9016ee262228f1f969",
+              "extra_target_by_class": {
+                "38": 2,
+                "43": 29,
+                "45": 2,
+                "49": 7,
+                "51": 60,
+                "59": 49,
+                "64": 103,
+                "67": 98,
+                "68": 137,
+                "72": 82,
+                "75": 2,
+                "76": 2,
+                "79": 1,
+                "83": 6,
+                "88": 1,
+                "102": 31,
+                "109": 42,
+                "111": 44,
+                "136": 11,
+                "137": 8,
+                "189": 23
+              },
+              "update_seconds": 1.1137765999883413,
+              "update_steps": 40,
+              "supervised_batch_indices_sha256": "d46ea12b551541c37b11a86dea7a60e2d9bd406e627ca3e64ad0faaa0269db4a",
+              "extra_batch_indices_sha256": "ea43e6c161ad6e6ad5fdfaa6eb57f2911b33ffbcf25fd7765d50ad1f91321135",
+              "extra_loss_weight": 1.0,
+              "effective_replay": true,
+              "effective_pseudo": true,
+              "extra_true_label_control": false,
+              "checkpoint_sha256": "b5a212604864125b7632809f073a1d7b4f0213cd8618f28a1555043e3622ae0a",
+              "old_holdout_after_update": {
+                "accuracy": 0.127,
+                "macro_f1_fixed_vocabulary": 0.01903834347515512,
+                "ground_truth_classes": 158
+              }
+            },
+            "17": {
+              "score_before_update": {
+                "flows": 280178,
+                "accuracy": 0.1264945855848782,
+                "macro_f1_fixed_vocabulary": 0.018320955232393986,
+                "vocabulary_size": 180,
+                "out_of_vocabulary_truth": 0,
+                "label_budget": 1000,
+                "label_seed": 20261131,
+                "prediction_sha256": "bd4fc91784504e701bb8e8b4e3b3d7f546c5bc352f14cffc401171c438357324"
+              },
+              "released_row_ids_sha256": "4189bffc0757e7cfaee396076d19c5903adbdd3247d492ed4eb32f3fd2f22b45",
+              "old_holdout_before_update": {
+                "accuracy": 0.127,
+                "macro_f1_fixed_vocabulary": 0.01903834347515512,
+                "ground_truth_classes": 158
+              },
+              "teacher_inference_seconds": 0.019876500009559095,
+              "unlabeled_row_ids_sha256": "c1ad3dd608b2b64b7df524008e70749559817320eb619e32aceb25a74cfa240e",
+              "pseudo_candidates": 1000,
+              "pseudo_accepted": 934,
+              "labeled_confidence_accepted": 930,
+              "labeled_confidence_accuracy": 0.12580645161290321,
+              "labeled_accepted_by_predicted_class": {
+                "38": {
+                  "accepted": 3,
+                  "correct": 2
+                },
+                "43": {
+                  "accepted": 30,
+                  "correct": 1
+                },
+                "51": {
+                  "accepted": 98,
+                  "correct": 13
+                },
+                "59": {
+                  "accepted": 64,
+                  "correct": 7
+                },
+                "64": {
+                  "accepted": 174,
+                  "correct": 15
+                },
+                "67": {
+                  "accepted": 124,
+                  "correct": 23
+                },
+                "68": {
+                  "accepted": 166,
+                  "correct": 19
+                },
+                "72": {
+                  "accepted": 101,
+                  "correct": 12
+                },
+                "76": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "83": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "102": {
+                  "accepted": 32,
+                  "correct": 2
+                },
+                "109": {
+                  "accepted": 26,
+                  "correct": 7
+                },
+                "111": {
+                  "accepted": 67,
+                  "correct": 5
+                },
+                "136": {
+                  "accepted": 14,
+                  "correct": 1
+                },
+                "137": {
+                  "accepted": 2,
+                  "correct": 0
+                },
+                "189": {
+                  "accepted": 27,
+                  "correct": 10
+                }
+              },
+              "fixed_teacher_sha256": "bbbb0ddaa95e4309de8012fa18cbd16a7f7d7fa1fd3104dfaecb9b61d36b4dd3",
+              "extra_target_by_class": {
+                "38": 2,
+                "43": 38,
+                "51": 102,
+                "59": 74,
+                "64": 203,
+                "67": 113,
+                "68": 154,
+                "72": 80,
+                "83": 3,
+                "102": 29,
+                "109": 39,
+                "111": 62,
+                "136": 9,
+                "137": 6,
+                "189": 20
+              },
+              "update_seconds": 1.0078031999873929,
+              "update_steps": 40,
+              "supervised_batch_indices_sha256": "9db5a4cd85aa76b626a30fe1093d27162a61e168f0eab3f28b3aee1509875fe9",
+              "extra_batch_indices_sha256": "c9ac7b23376fcce0052c38c8a3af05c21d8cde126ffa48ad68dd3281646da739",
+              "extra_loss_weight": 1.0,
+              "effective_replay": true,
+              "effective_pseudo": true,
+              "extra_true_label_control": false,
+              "checkpoint_sha256": "ea88f01b73fc2c4b474244a81a4125895ac44bdfc6aa75a54d000ffb4f3225c8",
+              "old_holdout_after_update": {
+                "accuracy": 0.1115,
+                "macro_f1_fixed_vocabulary": 0.01139790207526763,
+                "ground_truth_classes": 158
+              }
+            },
+            "18": {
+              "score_before_update": {
+                "flows": 286687,
+                "accuracy": 0.10739587075800437,
+                "macro_f1_fixed_vocabulary": 0.015329391214238205,
+                "vocabulary_size": 180,
+                "out_of_vocabulary_truth": 0,
+                "label_budget": 1000,
+                "label_seed": 20261132,
+                "prediction_sha256": "1b3cafa238e61af905bda9ab7eb2537d18b1465ccf69918a6ef43e9af06eaf50"
+              },
+              "released_row_ids_sha256": "4fcb5c0bceb1e8c26276fc427d35410ae4c9be54b81bc0578700ad5514a1ca0a",
+              "old_holdout_before_update": {
+                "accuracy": 0.1115,
+                "macro_f1_fixed_vocabulary": 0.01139790207526763,
+                "ground_truth_classes": 158
+              }
+            }
+          }
+        },
+        "frozen_oracle": {
+          "initial_old_holdout": {
+            "accuracy": 0.185,
+            "macro_f1_fixed_vocabulary": 0.03968916143807207,
+            "ground_truth_classes": 158
+          },
+          "weeks": {
+            "15": {
+              "score_before_update": {
+                "flows": 195033,
+                "accuracy": 0.20453974455604948,
+                "macro_f1_fixed_vocabulary": 0.042961458441670805,
+                "vocabulary_size": 180,
+                "out_of_vocabulary_truth": 0,
+                "label_budget": 1000,
+                "label_seed": 20261129,
+                "prediction_sha256": "42eef316f26924ca3045ee3edcc7a0661279e3a99aa7a7d678c2f04657f6a359"
+              },
+              "released_row_ids_sha256": "ad3c9497ae29382fbadd0155e766f10d32cafaa0d3b3bd83862e571b23d00b1f",
+              "old_holdout_before_update": {
+                "accuracy": 0.185,
+                "macro_f1_fixed_vocabulary": 0.03968916143807207,
+                "ground_truth_classes": 158
+              },
+              "teacher_inference_seconds": 0.02172020002035424,
+              "unlabeled_row_ids_sha256": "cfcd09705d9cf6e5a2c3e74581f239936c56bcca1abd747bef0c81bccc57c4b0",
+              "pseudo_candidates": 1000,
+              "pseudo_accepted": 446,
+              "labeled_confidence_accepted": 439,
+              "labeled_confidence_accuracy": 0.32801822323462415,
+              "labeled_accepted_by_predicted_class": {
+                "38": {
+                  "accepted": 1,
+                  "correct": 1
+                },
+                "43": {
+                  "accepted": 26,
+                  "correct": 1
+                },
+                "45": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "46": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "48": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "49": {
+                  "accepted": 13,
+                  "correct": 5
+                },
+                "51": {
+                  "accepted": 38,
+                  "correct": 12
+                },
+                "59": {
+                  "accepted": 11,
+                  "correct": 1
+                },
+                "64": {
+                  "accepted": 34,
+                  "correct": 15
+                },
+                "67": {
+                  "accepted": 65,
+                  "correct": 30
+                },
+                "68": {
+                  "accepted": 65,
+                  "correct": 26
+                },
+                "72": {
+                  "accepted": 61,
+                  "correct": 15
+                },
+                "75": {
+                  "accepted": 3,
+                  "correct": 1
+                },
+                "76": {
+                  "accepted": 7,
+                  "correct": 5
+                },
+                "78": {
+                  "accepted": 2,
+                  "correct": 0
+                },
+                "80": {
+                  "accepted": 6,
+                  "correct": 0
+                },
+                "83": {
+                  "accepted": 8,
+                  "correct": 5
+                },
+                "88": {
+                  "accepted": 3,
+                  "correct": 0
+                },
+                "102": {
+                  "accepted": 11,
+                  "correct": 4
+                },
+                "109": {
+                  "accepted": 25,
+                  "correct": 3
+                },
+                "111": {
+                  "accepted": 21,
+                  "correct": 6
+                },
+                "127": {
+                  "accepted": 9,
+                  "correct": 1
+                },
+                "136": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "137": {
+                  "accepted": 6,
+                  "correct": 3
+                },
+                "163": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "167": {
+                  "accepted": 3,
+                  "correct": 0
+                },
+                "170": {
+                  "accepted": 1,
+                  "correct": 1
+                },
+                "180": {
+                  "accepted": 2,
+                  "correct": 0
+                },
+                "189": {
+                  "accepted": 13,
+                  "correct": 9
+                }
+              },
+              "oracle_label_lookups": 1000,
+              "oracle_accepted_labels": 446,
+              "fixed_teacher_sha256": "8607c4b7801b6306e8649b03a43308d313c08d1d459e6eaef2edcac940b3b03d",
+              "extra_target_by_class": {
+                "1": 3,
+                "2": 1,
+                "13": 1,
+                "18": 1,
+                "19": 2,
+                "20": 1,
+                "22": 2,
+                "35": 1,
+                "36": 1,
+                "38": 4,
+                "39": 6,
+                "40": 5,
+                "42": 2,
+                "43": 1,
+                "44": 1,
+                "45": 2,
+                "46": 6,
+                "48": 6,
+                "49": 14,
+                "51": 9,
+                "54": 2,
+                "56": 2,
+                "57": 5,
+                "58": 4,
+                "59": 10,
+                "60": 1,
+                "62": 2,
+                "63": 1,
+                "64": 24,
+                "67": 32,
+                "68": 24,
+                "71": 10,
+                "72": 22,
+                "73": 4,
+                "74": 3,
+                "75": 14,
+                "76": 6,
+                "77": 1,
+                "78": 10,
+                "79": 4,
+                "80": 19,
+                "82": 7,
+                "83": 9,
+                "88": 1,
+                "90": 1,
+                "92": 1,
+                "95": 1,
+                "96": 2,
+                "98": 2,
+                "99": 1,
+                "100": 8,
+                "101": 1,
+                "102": 13,
+                "105": 1,
+                "107": 2,
+                "108": 1,
+                "109": 15,
+                "110": 3,
+                "111": 12,
+                "112": 1,
+                "113": 1,
+                "116": 1,
+                "117": 2,
+                "118": 1,
+                "119": 3,
+                "121": 3,
+                "122": 1,
+                "127": 1,
+                "130": 1,
+                "133": 2,
+                "134": 1,
+                "136": 3,
+                "137": 5,
+                "140": 1,
+                "142": 1,
+                "155": 2,
+                "162": 1,
+                "163": 3,
+                "164": 2,
+                "167": 14,
+                "170": 7,
+                "171": 7,
+                "179": 1,
+                "180": 1,
+                "181": 1,
+                "184": 1,
+                "185": 2,
+                "187": 1,
+                "189": 12,
+                "190": 5,
+                "191": 3,
+                "192": 1,
+                "195": 2,
+                "196": 2
+              },
+              "update_seconds": 1.0234869999694638,
+              "update_steps": 40,
+              "supervised_batch_indices_sha256": "430fbfd6ce0d6d35812fdca26a13835ee04ebf5fd5d39ae0656b4f1bc0cb830e",
+              "extra_batch_indices_sha256": "29c798ed9ff30bf6f597ef2fd9dc994c05b55d830d8310e5172c4274be4b698f",
+              "extra_loss_weight": 1.0,
+              "effective_replay": true,
+              "effective_pseudo": false,
+              "extra_true_label_control": false,
+              "checkpoint_sha256": "5f0f008f009c86ecd963b22726b7be2a889585880b4a003353c0df9d93856d6c",
+              "old_holdout_after_update": {
+                "accuracy": 0.1615,
+                "macro_f1_fixed_vocabulary": 0.030438639007624828,
+                "ground_truth_classes": 158
+              }
+            },
+            "16": {
+              "score_before_update": {
+                "flows": 232229,
+                "accuracy": 0.16564683997261323,
+                "macro_f1_fixed_vocabulary": 0.030623409353131608,
+                "vocabulary_size": 180,
+                "out_of_vocabulary_truth": 0,
+                "label_budget": 1000,
+                "label_seed": 20261130,
+                "prediction_sha256": "0bd5896672ec5b2ba10ad1770491d0df94415cf186122e275950cc1317c30549"
+              },
+              "released_row_ids_sha256": "b56f57aa22d1ec2180be8a070022aacac16279d02db24f4bb35ba8b7c8b4a825",
+              "old_holdout_before_update": {
+                "accuracy": 0.1615,
+                "macro_f1_fixed_vocabulary": 0.030438639007624828,
+                "ground_truth_classes": 158
+              },
+              "teacher_inference_seconds": 0.01625159999821335,
+              "unlabeled_row_ids_sha256": "62174cfd53933f395e6c098d04a7d508741ab48ea89854ddbc515116003b8998",
+              "pseudo_candidates": 1000,
+              "pseudo_accepted": 740,
+              "labeled_confidence_accepted": 673,
+              "labeled_confidence_accuracy": 0.2050520059435364,
+              "labeled_accepted_by_predicted_class": {
+                "38": {
+                  "accepted": 2,
+                  "correct": 0
+                },
+                "43": {
+                  "accepted": 10,
+                  "correct": 1
+                },
+                "46": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "49": {
+                  "accepted": 69,
+                  "correct": 14
+                },
+                "51": {
+                  "accepted": 36,
+                  "correct": 9
+                },
+                "59": {
+                  "accepted": 3,
+                  "correct": 0
+                },
+                "64": {
+                  "accepted": 74,
+                  "correct": 16
+                },
+                "67": {
+                  "accepted": 91,
+                  "correct": 25
+                },
+                "68": {
+                  "accepted": 106,
+                  "correct": 22
+                },
+                "72": {
+                  "accepted": 64,
+                  "correct": 9
+                },
+                "75": {
+                  "accepted": 9,
+                  "correct": 2
+                },
+                "76": {
+                  "accepted": 5,
+                  "correct": 4
+                },
+                "78": {
+                  "accepted": 4,
+                  "correct": 1
+                },
+                "80": {
+                  "accepted": 22,
+                  "correct": 1
+                },
+                "83": {
+                  "accepted": 4,
+                  "correct": 3
+                },
+                "88": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "102": {
+                  "accepted": 45,
+                  "correct": 3
+                },
+                "109": {
+                  "accepted": 31,
+                  "correct": 10
+                },
+                "111": {
+                  "accepted": 34,
+                  "correct": 10
+                },
+                "127": {
+                  "accepted": 4,
+                  "correct": 1
+                },
+                "136": {
+                  "accepted": 3,
+                  "correct": 2
+                },
+                "137": {
+                  "accepted": 5,
+                  "correct": 0
+                },
+                "167": {
+                  "accepted": 19,
+                  "correct": 1
+                },
+                "189": {
+                  "accepted": 31,
+                  "correct": 4
+                }
+              },
+              "oracle_label_lookups": 1000,
+              "oracle_accepted_labels": 740,
+              "fixed_teacher_sha256": "e4e1540d8c6f10b98a01c86502c8340529e8ee4dab3e7c9016ee262228f1f969",
+              "extra_target_by_class": {
+                "1": 3,
+                "3": 1,
+                "5": 1,
+                "9": 2,
+                "10": 1,
+                "12": 1,
+                "13": 1,
+                "14": 1,
+                "15": 1,
+                "16": 1,
+                "18": 1,
+                "19": 1,
+                "20": 3,
+                "23": 3,
+                "24": 1,
+                "25": 1,
+                "33": 2,
+                "38": 2,
+                "39": 8,
+                "40": 8,
+                "43": 2,
+                "44": 1,
+                "45": 4,
+                "46": 9,
+                "47": 4,
+                "48": 18,
+                "49": 42,
+                "50": 5,
+                "51": 15,
+                "52": 4,
+                "53": 1,
+                "54": 3,
+                "55": 1,
+                "56": 11,
+                "57": 18,
+                "58": 6,
+                "59": 16,
+                "60": 2,
+                "62": 22,
+                "63": 3,
+                "64": 18,
+                "67": 34,
+                "68": 27,
+                "71": 21,
+                "72": 19,
+                "73": 11,
+                "74": 1,
+                "75": 21,
+                "76": 9,
+                "77": 2,
+                "78": 19,
+                "79": 7,
+                "80": 26,
+                "82": 4,
+                "83": 20,
+                "84": 1,
+                "85": 1,
+                "86": 1,
+                "87": 1,
+                "89": 1,
+                "91": 2,
+                "92": 2,
+                "98": 10,
+                "99": 6,
+                "100": 4,
+                "101": 4,
+                "102": 11,
+                "103": 2,
+                "107": 1,
+                "108": 1,
+                "109": 12,
+                "110": 12,
+                "111": 11,
+                "112": 2,
+                "113": 3,
+                "116": 2,
+                "117": 1,
+                "118": 1,
+                "119": 4,
+                "120": 1,
+                "121": 6,
+                "122": 1,
+                "123": 3,
+                "127": 3,
+                "128": 3,
+                "130": 1,
+                "134": 5,
+                "135": 2,
+                "136": 7,
+                "137": 3,
+                "145": 3,
+                "149": 4,
+                "161": 2,
+                "162": 3,
+                "163": 8,
+                "167": 13,
+                "169": 3,
+                "170": 10,
+                "171": 11,
+                "174": 1,
+                "175": 1,
+                "176": 2,
+                "177": 2,
+                "179": 4,
+                "180": 4,
+                "181": 3,
+                "182": 1,
+                "183": 2,
+                "185": 3,
+                "187": 1,
+                "188": 1,
+                "189": 26,
+                "190": 22,
+                "191": 5,
+                "194": 1,
+                "199": 1,
+                "200": 3
+              },
+              "update_seconds": 1.1279981000116095,
+              "update_steps": 40,
+              "supervised_batch_indices_sha256": "d46ea12b551541c37b11a86dea7a60e2d9bd406e627ca3e64ad0faaa0269db4a",
+              "extra_batch_indices_sha256": "ea43e6c161ad6e6ad5fdfaa6eb57f2911b33ffbcf25fd7765d50ad1f91321135",
+              "extra_loss_weight": 1.0,
+              "effective_replay": true,
+              "effective_pseudo": false,
+              "extra_true_label_control": false,
+              "checkpoint_sha256": "bc8c0a6eb520a1ec16659f03550689f50bd71baaa3c7eb4e323fa9cdcbd959e0",
+              "old_holdout_after_update": {
+                "accuracy": 0.164,
+                "macro_f1_fixed_vocabulary": 0.033113450921695826,
+                "ground_truth_classes": 158
+              }
+            },
+            "17": {
+              "score_before_update": {
+                "flows": 280178,
+                "accuracy": 0.17238327063509626,
+                "macro_f1_fixed_vocabulary": 0.03159635973153112,
+                "vocabulary_size": 180,
+                "out_of_vocabulary_truth": 0,
+                "label_budget": 1000,
+                "label_seed": 20261131,
+                "prediction_sha256": "2124a512f0ca4d9502614505b0dcb0c47542b139c7c086ece6b102d4bd092f27"
+              },
+              "released_row_ids_sha256": "4189bffc0757e7cfaee396076d19c5903adbdd3247d492ed4eb32f3fd2f22b45",
+              "old_holdout_before_update": {
+                "accuracy": 0.164,
+                "macro_f1_fixed_vocabulary": 0.033113450921695826,
+                "ground_truth_classes": 158
+              },
+              "teacher_inference_seconds": 0.02170839998871088,
+              "unlabeled_row_ids_sha256": "c1ad3dd608b2b64b7df524008e70749559817320eb619e32aceb25a74cfa240e",
+              "pseudo_candidates": 1000,
+              "pseudo_accepted": 934,
+              "labeled_confidence_accepted": 765,
+              "labeled_confidence_accuracy": 0.16732026143790849,
+              "labeled_accepted_by_predicted_class": {
+                "38": {
+                  "accepted": 3,
+                  "correct": 2
+                },
+                "43": {
+                  "accepted": 6,
+                  "correct": 0
+                },
+                "46": {
+                  "accepted": 2,
+                  "correct": 0
+                },
+                "48": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "49": {
+                  "accepted": 177,
+                  "correct": 16
+                },
+                "51": {
+                  "accepted": 41,
+                  "correct": 9
+                },
+                "59": {
+                  "accepted": 3,
+                  "correct": 2
+                },
+                "64": {
+                  "accepted": 82,
+                  "correct": 13
+                },
+                "67": {
+                  "accepted": 91,
+                  "correct": 22
+                },
+                "68": {
+                  "accepted": 102,
+                  "correct": 18
+                },
+                "72": {
+                  "accepted": 63,
+                  "correct": 11
+                },
+                "75": {
+                  "accepted": 5,
+                  "correct": 0
+                },
+                "76": {
+                  "accepted": 4,
+                  "correct": 1
+                },
+                "78": {
+                  "accepted": 1,
+                  "correct": 0
+                },
+                "80": {
+                  "accepted": 31,
+                  "correct": 1
+                },
+                "83": {
+                  "accepted": 6,
+                  "correct": 4
+                },
+                "102": {
+                  "accepted": 17,
+                  "correct": 4
+                },
+                "109": {
+                  "accepted": 16,
+                  "correct": 6
+                },
+                "111": {
+                  "accepted": 41,
+                  "correct": 6
+                },
+                "136": {
+                  "accepted": 7,
+                  "correct": 1
+                },
+                "137": {
+                  "accepted": 7,
+                  "correct": 2
+                },
+                "167": {
+                  "accepted": 7,
+                  "correct": 0
+                },
+                "189": {
+                  "accepted": 52,
+                  "correct": 10
+                }
+              },
+              "oracle_label_lookups": 1000,
+              "oracle_accepted_labels": 934,
+              "fixed_teacher_sha256": "bbbb0ddaa95e4309de8012fa18cbd16a7f7d7fa1fd3104dfaecb9b61d36b4dd3",
+              "extra_target_by_class": {
+                "1": 1,
+                "2": 1,
+                "3": 1,
+                "8": 1,
+                "9": 3,
+                "13": 1,
+                "16": 1,
+                "18": 1,
+                "19": 5,
+                "20": 9,
+                "22": 5,
+                "23": 3,
+                "24": 1,
+                "25": 3,
+                "26": 1,
+                "27": 1,
+                "28": 1,
+                "31": 1,
+                "33": 1,
+                "35": 2,
+                "36": 1,
+                "38": 4,
+                "39": 7,
+                "40": 1,
+                "42": 3,
+                "43": 5,
+                "44": 4,
+                "45": 8,
+                "46": 21,
+                "47": 1,
+                "48": 8,
+                "49": 62,
+                "50": 9,
+                "51": 18,
+                "52": 6,
+                "53": 2,
+                "54": 4,
+                "55": 1,
+                "56": 19,
+                "57": 18,
+                "58": 11,
+                "59": 41,
+                "61": 1,
+                "62": 42,
+                "63": 2,
+                "64": 21,
+                "67": 25,
+                "68": 14,
+                "71": 13,
+                "72": 27,
+                "73": 7,
+                "74": 2,
+                "75": 18,
+                "76": 10,
+                "77": 1,
+                "78": 28,
+                "79": 6,
+                "80": 19,
+                "81": 1,
+                "82": 15,
+                "83": 30,
+                "85": 6,
+                "88": 3,
+                "89": 1,
+                "91": 2,
+                "92": 1,
+                "98": 6,
+                "99": 10,
+                "100": 18,
+                "101": 3,
+                "102": 24,
+                "103": 2,
+                "104": 5,
+                "105": 1,
+                "107": 1,
+                "108": 2,
+                "109": 19,
+                "110": 13,
+                "111": 16,
+                "112": 4,
+                "113": 1,
+                "114": 1,
+                "115": 2,
+                "116": 1,
+                "117": 1,
+                "118": 4,
+                "119": 1,
+                "120": 3,
+                "121": 4,
+                "123": 2,
+                "124": 1,
+                "125": 1,
+                "127": 4,
+                "128": 5,
+                "132": 3,
+                "133": 2,
+                "134": 5,
+                "135": 2,
+                "137": 2,
+                "140": 3,
+                "142": 4,
+                "147": 2,
+                "148": 1,
+                "149": 2,
+                "151": 1,
+                "158": 1,
+                "161": 1,
+                "162": 6,
+                "163": 8,
+                "167": 15,
+                "169": 1,
+                "170": 6,
+                "171": 10,
+                "174": 1,
+                "176": 1,
+                "179": 1,
+                "180": 9,
+                "181": 2,
+                "183": 4,
+                "184": 5,
+                "185": 1,
+                "188": 1,
+                "189": 21,
+                "190": 38,
+                "191": 13,
+                "192": 3,
+                "193": 3,
+                "194": 1,
+                "196": 1,
+                "198": 4,
+                "200": 3
+              },
+              "update_seconds": 1.0550982000422664,
+              "update_steps": 40,
+              "supervised_batch_indices_sha256": "9db5a4cd85aa76b626a30fe1093d27162a61e168f0eab3f28b3aee1509875fe9",
+              "extra_batch_indices_sha256": "c9ac7b23376fcce0052c38c8a3af05c21d8cde126ffa48ad68dd3281646da739",
+              "extra_loss_weight": 1.0,
+              "effective_replay": true,
+              "effective_pseudo": false,
+              "extra_true_label_control": false,
+              "checkpoint_sha256": "2984b3738f728d3a736915b15feddfbe32c2fa088825b534a3f33400fbb9ce5c",
+              "old_holdout_after_update": {
+                "accuracy": 0.1675,
+                "macro_f1_fixed_vocabulary": 0.030598253831568636,
+                "ground_truth_classes": 158
+              }
+            },
+            "18": {
+              "score_before_update": {
+                "flows": 286687,
+                "accuracy": 0.1715180667417776,
+                "macro_f1_fixed_vocabulary": 0.033381516900241,
+                "vocabulary_size": 180,
+                "out_of_vocabulary_truth": 0,
+                "label_budget": 1000,
+                "label_seed": 20261132,
+                "prediction_sha256": "31e4ea426401c6532a0f344230c8d8de840e5fe0b5d3b91138e0dad111679188"
+              },
+              "released_row_ids_sha256": "4fcb5c0bceb1e8c26276fc427d35410ae4c9be54b81bc0578700ad5514a1ca0a",
+              "old_holdout_before_update": {
+                "accuracy": 0.1675,
+                "macro_f1_fixed_vocabulary": 0.030598253831568636,
+                "ground_truth_classes": 158
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

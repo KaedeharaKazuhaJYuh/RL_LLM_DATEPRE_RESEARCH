@@ -1,0 +1,109 @@
+{
+  "dataset_sha256": "340f84491dc9c5eb8173718bea15cd7fe80abf8e945adf26859a34aaa66e7816",
+  "scope": "static frozen models on development weeks only; no continual update",
+  "pilot_profile": "balanced tuned using W15",
+  "torch_version": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "models": {
+    "ann_gru": {
+      "checkpoint_sha256": "c776f4af9d4f51ea16d0cd2ea4cb6c1476f3696137e1cd1d3e0d602fa3dbfa83",
+      "weeks": {
+        "16": {
+          "score": {
+            "flows": 232229,
+            "accuracy": 0.3443669825904603,
+            "macro_f1_fixed_vocabulary": 0.19673244538410678,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261130,
+            "prediction_sha256": "218fa5bb7fc5857b324bcd4927b76f126a453df34dc174e6526147b23773f3e1"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 161,
+          "most_common_prediction_fraction": 0.06639997588587128
+        },
+        "17": {
+          "score": {
+            "flows": 280178,
+            "accuracy": 0.33744976407855004,
+            "macro_f1_fixed_vocabulary": 0.19473401987516997,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261131,
+            "prediction_sha256": "088726d5b2c1116c87a14ec475ed5d34c7e6884087b2102a5a8b98af77b89e93"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 159,
+          "most_common_prediction_fraction": 0.07200065672536744
+        },
+        "18": {
+          "score": {
+            "flows": 286687,
+            "accuracy": 0.3333844924952998,
+            "macro_f1_fixed_vocabulary": 0.19201648330592072,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261132,
+            "prediction_sha256": "d7dd3a2d8d9e1e293015e937e9c2516c010e72b996ab8dbd0bdbc98414eddccd"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 161,
+          "most_common_prediction_fraction": 0.06821376623286023
+        }
+      }
+    },
+    "snn_lif_surrogate": {
+      "checkpoint_sha256": "e604ad0bec43feaaafc534b519bb9cfabc5d3840a8335363a071606aab1390b3",
+      "weeks": {
+        "16": {
+          "score": {
+            "flows": 232229,
+            "accuracy": 0.19367520852262207,
+            "macro_f1_fixed_vocabulary": 0.0498618452511578,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261130,
+            "prediction_sha256": "ec621a539b527f3a3f41b869e7179210e5e3ff1ae8fbaf7723a65a68db8cd1fd"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 61,
+          "most_common_prediction_fraction": 0.16173690624340628
+        },
+        "17": {
+          "score": {
+            "flows": 280178,
+            "accuracy": 0.19342346651057543,
+            "macro_f1_fixed_vocabulary": 0.04910828982111067,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261131,
+            "prediction_sha256": "c838e1e878232ad3294280c9f24122c69cf5f602e7bb48534ce46da6cceb6191"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.16377445766619791
+        },
+        "18": {
+          "score": {
+            "flows": 286687,
+            "accuracy": 0.19257587543209145,
+            "macro_f1_fixed_vocabulary": 0.048588617924363336,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261132,
+            "prediction_sha256": "0d8b831f0959909544a0963929af143c47987e3e76d2345db42f376168b9e067"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 62,
+          "most_common_prediction_fraction": 0.16244196632564434
+        }
+      }
+    }
+  }
+}

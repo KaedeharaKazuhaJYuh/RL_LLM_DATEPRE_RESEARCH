@@ -1,3 +1,31 @@
+# 2026-12-06｜1.2.65 置换不变 Deep Sets 对照与时序价值检验
+
+在两个既有标签随机条件下加入 6,100 参数的 mean-pooling Deep Sets，与 SNN LIF 参数量相同；使用相同 4,000 个标签、80 epochs 与 2,560 更新步数。Deep Sets 在 W15–W18 两组均高于当前 SNN、低于 ANN GRU；本开发结果不支持当前 SNN 循环状态优势，也不是独立论文贡献。训练/评分记录已封存并完成行配对核验。持续学习、能耗和跨数据泛化未测，科学状态 HOLD。[设计](experiments/communication_telemetry/CESNET_DEEPSET_TEMPORAL_BASELINE_DESIGN_2026_12_06.md) · [结果](experiments/communication_telemetry/CESNET_DEEPSET_TEMPORAL_BASELINE_REPORT_2026_12_06.md)。
+
+# 2026-12-06｜1.2.60 包事件次序扰动诊断
+
+对两组初始化的冻结 ANN/SNN，在 W16–W18 对有效包 tuple 进行流内随机重排并核对同流预测；两架构分数均下降。重排破坏 IPT 与邻包关系，是分布外敏感性检查而非已验证语义保持增强，也不能据此证明 SNN 独有时序贡献。[报告](experiments/communication_telemetry/CESNET_ORDER_SHUFFLE_REPORT_2026_12_06.md)。科学状态 HOLD。
+
+# 2026-12-06｜1.2.55 第二组 ANN/SNN 初始化与标签抽样
+
+新增固定随机条件重训 80 轮，ANN 在 W15–W18 的 macro-F1 为 0.19716/0.19673/0.19473/0.19202，SNN 为 0.04936/0.04986/0.04911/0.04859。模型与标签种子同时更改，两组共享数据源和开发周，参数与算力未匹配。[报告](experiments/communication_telemetry/CESNET_ANN_SNN_SEED2_REPORT_2026_12_06.md)。科学状态 HOLD。
+
+# 2026-12-06｜1.2.50 80 轮 ANN/SNN 开发对照
+
+固定训练标签、输入和更新步数，ANN GRU 的 W15–W18 macro-F1 为 0.22244/0.22172/0.21768/0.21598，当前 SNN LIF 为 0.04296/0.04383/0.04266/0.04247。单初始化、参数与计算不同、同源开发周，不支持架构普遍优劣结论。[报告](experiments/communication_telemetry/CESNET_ANN_SNN_80_REPORT_2026_12_06.md)。按约定跳过 1.2.40–1.2.49；科学状态 HOLD。
+
+# 2026-12-06｜1.2.35 在线教师伪标签权重对照
+
+从同一 80 轮 SNN 初始化，比较匹配监督批次的在线伪标签系数 0、0.1、1；两个开发标签抽样下 0.1 缓解 1 的退化但低于零损失回放。各臂接收集合可随自身模型变化，单初始化、单数据源及开发窗口不支持跨任务结论。[报告](experiments/communication_telemetry/CESNET_ONLINE_PSEUDO_WEIGHT_REPORT_2026_12_06.md)。科学状态 HOLD。
+
+# 2026-12-06｜1.2.30 固定教师伪标签权重消融
+
+固定同一封存教师、监督与候选批次，比较伪标签损失系数 0、0.1、1；两种开发标签抽样下 0.1 缓解 1 的退化但仍低于零损失回放。固定教师为事后重建而非在线教师，单初始化与单数据源不支持泛化或创新主张。[报告](experiments/communication_telemetry/CESNET_FIXED_PSEUDO_WEIGHT_REPORT_2026_12_06.md)。科学状态 HOLD。
+
+# 2026-12-06｜1.2.25 固定伪标签候选的真实标签替代
+
+在相同候选、监督与额外样本采样下，将伪标签目标替换为数据集标签；两个开发抽样中目标替代改善伪标签臂但仍低于零额外损失回放。oracle 每周额外读取 1,000 条候选标签，不是等标注预算基线；固定伪标签重放的模型参数及整周预测与原臂一致。[报告](experiments/communication_telemetry/CESNET_FIXED_PSEUDO_ORACLE_REPORT_2026_12_06.md)。科学状态 HOLD。
+
 # 2026-11-21｜1.2.20 真实包前缀观测诊断
 
 核对 CESNET 的包事件字段，在两个 W15 标签抽样各 1,000 条上比较冻结 SNN 的完整/遮蔽末包预测；分别有 249、265 条预测变化。保留真实前缀并不保证服务类别可辨识，不能无条件视为训练增强；仅单模型、单周和单数据源。[报告](experiments/communication_telemetry/CESNET_PREFIX_AUGMENT_REPORT_2026_11_21.md)。科学状态 HOLD。

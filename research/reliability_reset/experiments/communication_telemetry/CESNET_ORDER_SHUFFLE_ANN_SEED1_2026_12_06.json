@@ -1,0 +1,61 @@
+{
+  "dataset_sha256": "340f84491dc9c5eb8173718bea15cd7fe80abf8e945adf26859a34aaa66e7816",
+  "scope": "static frozen models on development weeks only; no continual update",
+  "pilot_profile": "balanced tuned using W15",
+  "torch_version": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "shuffle_seed": 20261220,
+  "shuffle_batch_size": 2048,
+  "models": {
+    "ann_gru": {
+      "checkpoint_sha256": "2dd7c3f4899584dd81aa14b593b2b2190b9ca7cd853d7850476add0bad769f3d",
+      "weeks": {
+        "16": {
+          "score": {
+            "flows": 232229,
+            "accuracy": 0.06474643563034763,
+            "macro_f1_fixed_vocabulary": 0.024989592630440604,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261130,
+            "prediction_sha256": "c261c51f6718ba044bc253a36f0dd2fc086d2b40d8a19892362214cdba62c279"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 166,
+          "most_common_prediction_fraction": 0.07933548350981144
+        },
+        "17": {
+          "score": {
+            "flows": 280178,
+            "accuracy": 0.06530134414550749,
+            "macro_f1_fixed_vocabulary": 0.024869849501393797,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261131,
+            "prediction_sha256": "fc0eef33de5c31e40155aaf553d24534b23327da37c79cf43f8bf35859cfbeb1"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 167,
+          "most_common_prediction_fraction": 0.08163024934149005
+        },
+        "18": {
+          "score": {
+            "flows": 286687,
+            "accuracy": 0.06546861211007127,
+            "macro_f1_fixed_vocabulary": 0.024784387774698213,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261132,
+            "prediction_sha256": "4b575f9e683f67b2312161682f2bb61e5a0258ed91840942e01a16eda960dfb2"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 163,
+          "most_common_prediction_fraction": 0.08234067118495084
+        }
+      }
+    }
+  }
+}

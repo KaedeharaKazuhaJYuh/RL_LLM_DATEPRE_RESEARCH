@@ -9,7 +9,8 @@ import numpy as np
 import torch
 
 from .cesnet_prequential import run_week
-from .smoke_cesnet_cuda_models import Ann, Snn, EXPECTED, HERE
+from .cesnet_order_shuffle import shuffle_packet_events
+from .smoke_cesnet_cuda_models import Ann, Snn, DeepSet, EXPECTED, HERE
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('archive', type=Path)
@@ -18,7 +19,12 @@ parser.add_argument('--pilot-summary', required=True, type=Path)
 parser.add_argument('--output-dir', required=True, type=Path)
 parser.add_argument('--summary-path', required=True, type=Path)
 parser.add_argument('--snn-only', action='store_true')
+parser.add_argument('--ann-only', action='store_true')
+parser.add_argument('--set-only', action='store_true')
+parser.add_argument('--shuffle-seed', type=int)
 args = parser.parse_args()
+if sum((args.snn_only, args.ann_only, args.set_only)) > 1:
+    raise ValueError('select only one architecture')
 if args.output_dir.exists():
     raise ValueError('output directory must not already exist')
 args.output_dir.mkdir(parents=True)
@@ -41,8 +47,10 @@ if not torch.cuda.is_available():
     raise RuntimeError('CUDA unavailable')
 results = {'dataset_sha256': EXPECTED, 'scope': 'static frozen models on development weeks only; no continual update',
            'pilot_profile': 'balanced tuned using W15', 'torch_version': torch.__version__,
-           'gpu': torch.cuda.get_device_name(0), 'models': {}}
-models = [('snn_lif_surrogate', Snn)] if args.snn_only else [('ann_gru', Ann), ('snn_lif_surrogate', Snn)]
+           'gpu': torch.cuda.get_device_name(0), 'shuffle_seed': args.shuffle_seed, 'shuffle_batch_size': 2048, 'models': {}}
+models = [('snn_lif_surrogate', Snn)] if args.snn_only else [('ann_gru', Ann)] if args.ann_only else [('ann_gru', Ann), ('snn_lif_surrogate', Snn)]
+if args.set_only:
+    models = [('deepset_mean', DeepSet)]
 for name, constructor in models:
     checkpoint = args.pilot_dir / f'{name}.pt'
     expected = pilot['models'][name]['checkpoint_sha256']
@@ -57,12 +65,14 @@ for name, constructor in models:
     model.eval()
     def predict(batch):
         with torch.inference_mode():
-            values = torch.as_tensor(batch.events, device='cuda', dtype=torch.float32)
+            events = shuffle_packet_events(batch.events, batch.mask, shuffle_rng) if args.shuffle_seed is not None else batch.events
+            values = torch.as_tensor(events, device='cuda', dtype=torch.float32)
             mask = torch.as_tensor(batch.mask, device='cuda')
             values = ((torch.sign(values) * torch.log1p(torch.abs(values)) - means) / scales) * mask.unsqueeze(-1)
             return classes[model(values, mask).argmax(dim=1).cpu().numpy()]
     per_week = {}
     for week, dates in weeks.items():
+        shuffle_rng = np.random.default_rng(args.shuffle_seed + week) if args.shuffle_seed is not None else None
         prediction_path = args.output_dir / f'{name}_w{week}_predictions.npz'
         score, released = run_week(args.archive, dates, predict, classes, 1000, 20261114 + week,
                                    prediction_path, batch_size=2048)

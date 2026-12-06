@@ -1,0 +1,61 @@
+{
+  "dataset_sha256": "340f84491dc9c5eb8173718bea15cd7fe80abf8e945adf26859a34aaa66e7816",
+  "scope": "static frozen models on development weeks only; no continual update",
+  "pilot_profile": "balanced tuned using W15",
+  "torch_version": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "shuffle_seed": null,
+  "shuffle_batch_size": 2048,
+  "models": {
+    "deepset_mean": {
+      "checkpoint_sha256": "7a00bce8b5e9ed3159756e2addfeccee0c01dd7af0514c3f2768392b20ea0f5d",
+      "weeks": {
+        "16": {
+          "score": {
+            "flows": 232229,
+            "accuracy": 0.19595743856279793,
+            "macro_f1_fixed_vocabulary": 0.06362622341511705,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261130,
+            "prediction_sha256": "5457c1e5f6cc5e1eba886b952881df50880d34933a592a0757aee1df59bccd43"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 93,
+          "most_common_prediction_fraction": 0.11327181359778495
+        },
+        "17": {
+          "score": {
+            "flows": 280178,
+            "accuracy": 0.19265609719535437,
+            "macro_f1_fixed_vocabulary": 0.06122860226268057,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261131,
+            "prediction_sha256": "a9e9f623e783c40d467b268c92d51864c897774e9f7b6017dab55feb1432ddb4"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 94,
+          "most_common_prediction_fraction": 0.1213835490295455
+        },
+        "18": {
+          "score": {
+            "flows": 286687,
+            "accuracy": 0.192889806653249,
+            "macro_f1_fixed_vocabulary": 0.060830128926864464,
+            "vocabulary_size": 180,
+            "out_of_vocabulary_truth": 0,
+            "label_budget": 1000,
+            "label_seed": 20261132,
+            "prediction_sha256": "0f3fa420ba8d1820f40bb9d8dd06cf7c08f021aef0457932535e9f710744525f"
+          },
+          "released_label_count": 1000,
+          "predicted_classes": 91,
+          "most_common_prediction_fraction": 0.12083561514822785
+        }
+      }
+    }
+  }
+}
